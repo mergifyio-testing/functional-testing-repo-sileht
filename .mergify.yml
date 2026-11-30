@@ -1,0 +1,14 @@
+merge_protections_settings:
+  auto_merge_conditions: true
+merge_queue:
+  max_parallel_checks: 5
+queue_rules:
+- batch_max_wait_time: 0 s
+  batch_size: 2
+  merge_conditions:
+  - status-success=continuous-integration/fake-ci
+  merge_method: fast-forward
+  name: default
+  queue_conditions:
+  - base=20261130151103/test_fast_forward_batch_merge_and_second_round/main
+  - label=queue
