@@ -1,0 +1,10 @@
+merge_protections_settings:
+  auto_merge_conditions: true
+queue_rules:
+- merge_conditions:
+  - status-success=continuous-integration/fake-ci
+  merge_method: merge
+  name: default
+  queue_conditions:
+  - base=20261202161232/test_merge_through_queue_branch/main
+  - label=queue
