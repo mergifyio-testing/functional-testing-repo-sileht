@@ -1,0 +1,24 @@
+merge_protections_settings:
+  auto_merge_conditions: true
+merge_queue:
+  max_parallel_checks: 2
+  mode: parallel
+queue_rules:
+- batch_max_wait_time: 0 s
+  batch_size: 2
+  merge_conditions:
+  - status-success=continuous-integration/fake-ci
+  merge_method: merge-batch
+  name: default
+  queue_conditions:
+  - base=20261202161202/test_merge_batch_lands_disjoint_scope_lanes_without_a_draft/main
+  - label=queue
+scopes:
+  source:
+    files:
+      backend:
+        include:
+        - backend/**
+      frontend:
+        include:
+        - frontend/**
