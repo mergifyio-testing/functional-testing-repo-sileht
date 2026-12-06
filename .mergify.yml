@@ -1,0 +1,4 @@
+commands_restrictions:
+  copy:
+    conditions:
+    - base=20261206091426/test_commands_restrictions_base_branch/main
